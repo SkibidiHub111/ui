@@ -1,8 +1,28 @@
+if _G.Team == "Pirates" then
+    replicated.Remotes.CommF_:InvokeServer("SetTeam", "Pirates")
+elseif _G.Team == "Marines" then
+    replicated.Remotes.CommF_:InvokeServer("SetTeam", "Marines")
+end
+wait(3) 
+
+local mt = getrawmetatable(game)
+setreadonly(mt, false)
+local old = mt.__newindex
+
+mt.__newindex = function(self, k, v)
+    if tostring(self) == "TextLabelMain" and k == "Text" then
+        return 
+    end
+    return old(self, k, v)
+end
+
+setreadonly(mt, true)
+
 function GetUi() 
     if getgenv().Tvk then
-    if game.CoreGui:FindFirstChild("123abcyxzkid") then
+    if game.CoreGui:FindFirstChild("NilKidNiggerShutupkid") then
         for a, v in ipairs(game.CoreGui:GetChildren()) do
-            if v.Name == "123abcyxzkid" then
+            if v.Name == "NilKidNiggerShutupkid" then
                 v:Destroy()
             end
         end
@@ -12,91 +32,73 @@ getgenv().Tvk = true
 getgenv().Chon = true
 
 local oldcolor = {
-    ["Border Color"] = Color3.fromRGB(255, 215, 0), -- Gold
-    ["Click Effect Color"] = Color3.fromRGB(255, 225, 120),
-    ["Setting Icon Color"] = Color3.fromRGB(255, 215, 0),
-    ["Logo Image"] = "rbxassetid://129781592728096",
-    ["Search Icon Color"] = Color3.fromRGB(255, 215, 0),
-    ["Search Icon Highlight Color"] = Color3.fromRGB(255, 235, 150),
+    ["Border Color"] = Color3.fromRGB(131, 181, 255),
+    ["Click Effect Color"] = Color3.fromRGB(230, 230, 230),
+    ["Setting Icon Color"] = Color3.fromRGB(230, 230, 230),
+    ["Logo Image"] = "rbxassetid://111223180842676",
+    ["Search Icon Color"] = Color3.fromRGB(255, 255, 255),
+    ["Search Icon Highlight Color"] = Color3.fromRGB(131, 181, 255),
     ["GUI Text Color"] = Color3.fromRGB(255, 255, 255),
     ["Text Color"] = Color3.fromRGB(255, 255, 255),
-    ["Placeholder Text Color"] = Color3.fromRGB(180, 160, 80),
-    ["Title Text Color"] = Color3.fromRGB(255, 215, 0),
-
-    ["Background 1 Color"] = Color3.fromRGB(15, 15, 15),
-    ["Background 1 Transparency"] = 0.35, -- Trong suốt
-    ["Background 2 Color"] = Color3.fromRGB(20, 20, 20),
-    ["Background 3 Color"] = Color3.fromRGB(10, 10, 10),
+    ["Placeholder Text Color"] = Color3.fromRGB(178, 178, 178),
+    ["Title Text Color"] = Color3.fromRGB(0, 0, 0),
+    ["Background 1 Color"] = Color3.fromRGB(43, 43, 43),
+    ["Background 1 Transparency"] = 0,
+    ["Background 2 Color"] = Color3.fromRGB(90, 90, 90),
+    ["Background 3 Color"] = Color3.fromRGB(53, 53, 53),
     ["Background Image"] = "",
-
-    ["Page Selected Color"] = Color3.fromRGB(255, 215, 0),
-    ["Section Text Color"] = Color3.fromRGB(255, 215, 0),
-    ["Section Underline Color"] = Color3.fromRGB(255, 215, 0),
-
-    ["Toggle Border Color"] = Color3.fromRGB(255, 215, 0),
-    ["Toggle Checked Color"] = Color3.fromRGB(255, 225, 120),
-    ["Toggle Desc Color"] = Color3.fromRGB(200, 190, 150),
-
-    ["Button Color"] = Color3.fromRGB(255, 215, 0),
-    ["Label Color"] = Color3.fromRGB(255, 225, 120),
-
-    ["Dropdown Icon Color"] = Color3.fromRGB(255, 215, 0),
-    ["Dropdown Selected Color"] = Color3.fromRGB(255, 215, 0),
-
-    ["Textbox Highlight Color"] = Color3.fromRGB(255, 215, 0),
-    ["Box Highlight Color"] = Color3.fromRGB(255, 215, 0),
-
-    ["Slider Line Color"] = Color3.fromRGB(50, 50, 50),
-    ["Slider Highlight Color"] = Color3.fromRGB(255, 215, 0),
-
+    ["Page Selected Color"] = Color3.fromRGB(131, 181, 255),
+    ["Section Text Color"] = Color3.fromRGB(131, 181, 255),
+    ["Section Underline Color"] = Color3.fromRGB(131, 181, 255),
+    ["Toggle Border Color"] = Color3.fromRGB(131, 181, 255),
+    ["Toggle Checked Color"] = Color3.fromRGB(230, 230, 230),
+    ["Toggle Desc Color"] = Color3.fromRGB(185, 185, 185),
+    ["Button Color"] = Color3.fromRGB(131, 181, 255),
+    ["Label Color"] = Color3.fromRGB(101, 152, 220),
+    ["Dropdown Icon Color"] = Color3.fromRGB(230, 230, 230),
+    ["Dropdown Selected Color"] = Color3.fromRGB(131, 181, 255),
+    ["Textbox Highlight Color"] = Color3.fromRGB(131, 181, 255),
+    ["Box Highlight Color"] = Color3.fromRGB(131, 181, 255),
+    ["Slider Line Color"] = Color3.fromRGB(75, 75, 75),
+    ["Slider Highlight Color"] = Color3.fromRGB(59, 82, 115),
     ["Tween Animation 1 Speed"] = 0.25,
     ["Tween Animation 2 Speed"] = 0.5,
     ["Tween Animation 3 Speed"] = 0.1
 }
 
 local b = {
-    ["Border Color"] = Color3.fromRGB(255, 215, 0),
-    ["Click Effect Color"] = Color3.fromRGB(255, 230, 150),
-    ["Setting Icon Color"] = Color3.fromRGB(255, 215, 0),
-    ["Logo Image"] = "rbxassetid://129781592728096",
-    ["Search Icon Color"] = Color3.fromRGB(255, 215, 0),
-    ["Search Icon Highlight Color"] = Color3.fromRGB(255, 240, 150),
-
+    ["Border Color"] = Color3.fromRGB(255, 255, 255),
+    ["Click Effect Color"] = Color3.fromRGB(230, 230, 230),
+    ["Setting Icon Color"] = Color3.fromRGB(230, 230, 230),
+    ["Logo Image"] = "rbxassetid://111223180842676",
+    ["Search Icon Color"] = Color3.fromRGB(255, 255, 255),
+    ["Search Icon Highlight Color"] = Color3.fromRGB(131, 181, 255),
     ["GUI Text Color"] = Color3.fromRGB(255, 255, 255),
-    ["Text Color"] = Color3.fromRGB(255, 255, 255),
-    ["Placeholder Text Color"] = Color3.fromRGB(170, 150, 80),
-    ["Title Text Color"] = Color3.fromRGB(255, 215, 0),
-
-    ["Background Main Color"] = Color3.fromRGB(15, 15, 15),
-    ["Background 1 Color"] = Color3.fromRGB(20, 20, 20),
-    ["Background 1 Transparency"] = 0.35,
-    ["Background 2 Color"] = Color3.fromRGB(25, 25, 25),
-    ["Background 3 Color"] = Color3.fromRGB(10, 10, 10),
+    ["Text Color"] = Color3.fromRGB(230, 230, 230),
+    ["Placeholder Text Color"] = Color3.fromRGB(178, 178, 178),
+    ["Title Text Color"] = Color3.fromRGB(255, 255, 255),
+    ["Background Main Color"] = Color3.fromRGB(46, 42, 58),
+    ["Background 1 Color"] = Color3.fromRGB(50, 46, 64),
+    ["Background 1 Transparency"] = 0,
+    ["Background 2 Color"] = Color3.fromRGB(60, 56, 74),
+    ["Background 3 Color"] = Color3.fromRGB(54, 50, 68),
     ["Background Image"] = "",
-
-    ["Page Selected Color"] = Color3.fromRGB(255, 215, 0),
-    ["Section Text Color"] = Color3.fromRGB(255, 215, 0),
-    ["Section Underline Color"] = Color3.fromRGB(255, 215, 0),
-
-    ["Toggle Border Color"] = Color3.fromRGB(255, 215, 0),
-    ["Toggle Checked Color"] = Color3.fromRGB(255, 240, 150),
-    ["Toggle Desc Color"] = Color3.fromRGB(200, 190, 160),
-
-    ["Button Color"] = Color3.fromRGB(255, 215, 0),
-    ["Button Text Color"] = Color3.fromRGB(0, 0, 0),
-
-    ["Label Color"] = Color3.fromRGB(255, 225, 140),
-    ["Label Text Color"] = Color3.fromRGB(0, 0, 0),
-
-    ["Dropdown Icon Color"] = Color3.fromRGB(255, 215, 0),
-    ["Dropdown Selected Color"] = Color3.fromRGB(255, 215, 0),
-
-    ["Textbox Highlight Color"] = Color3.fromRGB(255, 215, 0),
-    ["Box Highlight Color"] = Color3.fromRGB(255, 215, 0),
-
-    ["Slider Line Color"] = Color3.fromRGB(60, 60, 60),
-    ["Slider Highlight Color"] = Color3.fromRGB(255, 215, 0),
-
+    ["Page Selected Color"] = Color3.fromRGB(131, 181, 255),
+    ["Section Text Color"] = Color3.fromRGB(131, 181, 255),
+    ["Section Underline Color"] = Color3.fromRGB(131, 181, 255),
+    ["Toggle Border Color"] = Color3.fromRGB(131, 181, 255),
+    ["Toggle Checked Color"] = Color3.fromRGB(230, 230, 230),
+    ["Toggle Desc Color"] = Color3.fromRGB(185, 185, 185),
+    ["Button Color"] = Color3.fromRGB(131, 181, 255),
+    ["Button Text Color"] = Color3.fromRGB(255, 255, 255),
+    ["Label Color"] = Color3.fromRGB(101, 152, 220),
+    ["Label Text Color"] = Color3.fromRGB(255, 255, 255),
+    ["Dropdown Icon Color"] = Color3.fromRGB(230, 230, 230),
+    ["Dropdown Selected Color"] = Color3.fromRGB(131, 181, 255),
+    ["Textbox Highlight Color"] = Color3.fromRGB(131, 181, 255),
+    ["Box Highlight Color"] = Color3.fromRGB(131, 181, 255),
+    ["Slider Line Color"] = Color3.fromRGB(75, 75, 75),
+    ["Slider Highlight Color"] = Color3.fromRGB(59, 82, 115),
     ["Tween Animation 1 Speed"] = 0.25,
     ["Tween Animation 2 Speed"] = 0.5,
     ["Tween Animation 3 Speed"] = 0.1
@@ -295,7 +297,7 @@ u.GetIMG = function(C)
 end
 u.Gui = Instance.new("ScreenGui")
 u.Gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-u.Gui.Name = "NilKidNiggerShutupkid
+u.Gui.Name = "NilKidNiggerShutupkid"
 getgenv().ReadyForGuiLoaded = false
 spawn(
     function()
@@ -308,7 +310,7 @@ spawn(
 )
 u.NotiGui = Instance.new("ScreenGui")
 u.NotiGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-u.NotiGui.Name = "No1 hub
+u.NotiGui.Name = "No1 hub"
 local F = Instance.new("Frame")
 local G = Instance.new("UIListLayout")
 F.Name = "NotiContainer"
@@ -899,7 +901,7 @@ function t.CreateMain(H)
     ImageButton.BorderSizePixel = 1.0000
     ImageButton.Position = UDim2.new(0.100739375, 0, 0.121457487, 0)
     ImageButton.Size = UDim2.new(0, 50, 0, 50)
-    ImageButton.Image = "rbxassetid://129781592728096"
+    ImageButton.Image = "rbxassetid://111223180842676"
     ImageButton.Draggable = true
     ImageButton.MouseButton1Click:Connect(function()
         _G.CloseandOpenUi = not _G.CloseandOpenUi
@@ -4743,3 +4745,34 @@ function t.CreateMain(H)
     return dj
 end
 return t end
+
+local Http = game:GetService("HttpService")
+
+local function DecodeNo1(obf)
+    local reverse = {
+        ["_"] = "/",
+        ["/"] = "+",
+    }
+
+    local fixed = {}
+    for i = 1, #obf do
+        local c = obf:sub(i,i)
+        fixed[i] = reverse[c] or c
+    end
+    fixed = table.concat(fixed)
+
+    local ok, decoded = pcall(function()
+        return Http:Base64Decode(fixed)
+    end)
+
+    if not ok then
+        return "No1 Hub"
+    end
+
+    local out = {}
+    for i = 1, #decoded do
+        out[i] = string.char(bit32.bxor(decoded:byte(i), 69))
+    end
+
+    return table.concat(out)
+end
